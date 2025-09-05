@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Group 1 - Grade 11 STEM 5</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+    body {
+      margin: 0;
+      background: #ffe6f2;
+      font-family: 'Fredoka One', cursive;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Floating Title */
+    .hero h2 {
+      font-size: 2.8em;
+      color: #ff3399;
+      text-shadow: 0 0 8px #ff99cc, 0 0 15px #ff66cc;
+      margin-bottom: 30px;
+      animation: floatTitle 3s ease-in-out infinite;
+    }
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .intro-box {
+      background: #ff66b2;
+      padding: 40px 60px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px #ff99cc, 0 0 25px #ff3399;
+      transition: transform 0.2s;
+    }
+
+    .intro-box h1 {
+      font-size: 3em;
+      margin: 0;
+      color: #fffbea;
+      text-shadow: 0 0 8px #ff3399, 0 0 20px #ff66cc;
+    }
+
+    /* Subject Buttons */
+    .subjects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 50px 20px;
+    }
+
+    .subject-btn {
+      padding: 15px 25px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2em;
+      color: #fff;
+      text-shadow: 0 0 5px #333;
+      box-shadow: 0 0 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .subject-btn:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    /* Lesson Section */
+    .lesson {
+      display: none;
+      padding: 40px;
+      text-align: center;
+      color: #fffbea;
+      min-height: 60vh;
+      position: relative;
+    }
+
+    .lesson h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .lesson ul {
+      list-style: square;
+      text-align: left;
+      display: inline-block;
+      font-size: 1.6em;
+      line-height: 1.8em;
+      color: #fffbea;
+    }
+
+    /* Colors */
+    .genmath { background: #ff66b2; }
+    .etech { background: #3399ff; }
+    .genchem { background: #33cc99; }
+    .kompan { background: #ff9933; }
+    .earth { background: #6633cc; }
+    .pe { background: #cc3366; }
+    .oral { background: #33cc33; }
+    .eapp { background: #cc3333; }
+    .ucsp { background: #33cccc; }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      width: 16px;
+      height: 16px;
+      background: #ff66b2;
+      clip-path: polygon(
+        50% 0%,
+        61% 12%,
+        75% 12%,
+        88% 25%,
+        88% 37%,
+        50% 75%,
+        12% 37%,
+        12% 25%,
+        25% 12%,
+        39% 12%
+      );
+      box-shadow: 0 0 6px #ff99cc, 0 0 12px #ff66cc;
+      animation: fall 6s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Subject Stickers */
+    .sticker {
+      position: absolute;
+      font-size: 2em;
+      animation: floatSticker 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatSticker {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <div class="hero">
+    <h2>GRADE 11 STEM 5 LESSONS</h2>
+    <div class="intro-box">
+      <h1>GROUP 1</h1>
+    </div>
+  </div>
+
+  <!-- Subject Buttons -->
+  <div class="subjects">
+    <button class="subject-btn genmath" onclick="showLesson('genmath')">GENMATH</button>
+    <button class="subject-btn etech" onclick="showLesson('etech')">ETECH</button>
+    <button class="subject-btn genchem" onclick="showLesson('genchem')">GENCHEM</button>
+    <button class="subject-btn kompan" onclick="showLesson('kompan')">KOMPAN</button>
+    <button class="subject-btn earth" onclick="showLesson('earth')">EARTH SCIENCE</button>
+    <button class="subject-btn pe" onclick="showLesson('pe')">PE</button>
+    <button class="subject-btn oral" onclick="showLesson('oral')">ORAL COMM</button>
+    <button class="subject-btn eapp" onclick="showLesson('eapp')">EAPP</button>
+    <button class="subject-btn ucsp" onclick="showLesson('ucsp')">UCSP</button>
+  </div>
+
+  <!-- Lessons -->
+  <div id="genmath" class="lesson genmath">
+    <h2>GENMATH</h2>
+    <ul>
+      <li>Functions and Graphs</li>
+      <li>Rational Functions</li>
+      <li>Sequences and Series</li>
+      <li>Probability</li>
+    </ul>
+  </div>
+
+  <div id="etech" class="lesson etech">
+    <h2>ETECH</h2>
+    <ul>
+      <li>Introduction to ICT</li>
+      <li>Online Safety & Security</li>
+      <li>Basic Programming</li>
+      <li>Creative Multimedia</li>
+    </ul>
+  </div>
+
+  <div id="genchem" class="lesson genchem">
+    <h2>GENCHEM</h2>
+    <ul>
+      <li>Matter and Its Properties</li>
+      <li>Atomic Structure</li>
+      <li>Chemical Bonding</li>
+      <li>Stoichiometry</li>
+    </ul>
+  </div>
+
+  <div id="kompan" class="lesson kompan">
+    <h2>KOMPAN</h2>
+    <ul>
+      <li>Kasanayang Pampanitikan</li>
+      <li>Pag-unlad ng Wika</li>
+      <li>Panitikan ng Pilipinas</li>
+      <li>Pagsusuri ng Teksto</li>
+    </ul>
+  </div>
+
+  <div id="earth" class="lesson earth">
+    <h2>EARTH SCIENCE</h2>
+    <ul>
+      <li>Earth Systems</li>
+      <li>Minerals and Rocks</li>
+      <li>Plate Tectonics</li>
+      <li>Astronomy</li>
+    </ul>
+  </div>
+
+  <div id="pe" class="lesson pe">
+    <h2>PE</h2>
+    <ul>
+      <li>Physical Fitness</li>
+      <li>Team Sports</li>
+      <li>Dance</li>
+      <li>Health & Wellness</li>
+    </ul>
+  </div>
+
+  <div id="oral" class="lesson oral">
+    <h2>ORAL COMMUNICATION</h2>
+    <ul>
+      <li>Speech Contexts</li>
+      <li>Types of Speeches</li>
+      <li>Effective Delivery</li>
+      <li>Interpersonal Skills</li>
+    </ul>
+  </div>
+
+  <div id="eapp" class="lesson eapp">
+    <h2>EAPP</h2>
+    <ul>
+      <li>Academic Writing</li>
+      <li>Position Papers</li>
+      <li>Concept Papers</li>
+      <li>Research Reports</li>
+    </ul>
+  </div>
+
+  <div id="ucsp" class="lesson ucsp">
+    <h2>UCSP</h2>
+    <ul>
+      <li>Culture and Society</li>
+      <li>Social Institutions</li>
+      <li>Politics and Governance</li>
+      <li>Social Change</li>
+    </ul>
+  </div>
+
+  <script>
+    // stickers for each subject
+    const subjectStickers = {
+      genmath: ["📐","📊","➗","📏"],
+      etech: ["💻","⚡","📱","🖥️"],
+      genchem: ["⚗️","🧪","🔬","💡"],
+      kompan: ["📖","✍️","📝","📚"],
+      earth: ["🌋","🌍","🪐","⛰️"],
+      pe: ["⚽","🏀","🤸","🏃"],
+      oral: ["🎤","🗣️","📢","👥"],
+      eapp: ["📝","📑","📚","📖"],
+      ucsp: ["🌏","🏛️","👨‍👩‍👧‍👦","📜"]
+    };
+
+    function showLesson(id) {
+      // hide all lessons
+      document.querySelectorAll('.lesson').forEach(l => {
+        l.style.display = 'none';
+        l.innerHTML = l.innerHTML.replace(/<div class="sticker.*<\/div>/g,""); // clear old stickers
+      });
+
+      // show selected lesson
+      const lesson = document.getElementById(id);
+      lesson.style.display = 'block';
+      lesson.scrollIntoView({ behavior: 'smooth' });
+
+      // create floating stickers
+      for (let i = 0; i < 6; i++) {
+        const sticker = document.createElement("div");
+        sticker.className = "sticker";
+        sticker.innerText = subjectStickers[id][Math.floor(Math.random()*subjectStickers[id].length)];
+        sticker.style.left = Math.random() * 90 + "%";
+        sticker.style.top = "-30px";
+        sticker.style.animationDuration = (Math.random()*4+3) + "s";
+        lesson.appendChild(sticker);
+        setTimeout(()=>{sticker.remove()}, 7000);
+      }
+    }
+
+    // floating hearts (background)
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.width = heart.style.height = (Math.random() * 16 + 8) + "px";
+      heart.style.animationDuration = (Math.random() * 5 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 8000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
